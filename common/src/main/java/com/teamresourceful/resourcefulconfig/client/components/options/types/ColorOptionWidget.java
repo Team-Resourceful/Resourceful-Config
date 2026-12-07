@@ -5,17 +5,24 @@ import com.teamresourceful.resourcefulconfig.api.client.options.ResourcefulConfi
 import com.teamresourceful.resourcefulconfig.api.types.info.Translatable;
 import com.teamresourceful.resourcefulconfig.client.components.ModSprites;
 import com.teamresourceful.resourcefulconfig.client.components.base.BaseWidget;
-import com.teamresourceful.resourcefulconfig.client.components.options.types.color.*;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.AlphaSelector;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.EyedropperButton;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.HsbColor;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.HsbState;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.HueSelector;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.PresetsSelector;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.RecentColorStorage;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.color.SaturationBrightnessSelector;
 import com.teamresourceful.resourcefulconfig.client.screens.base.CloseableScreen;
 import com.teamresourceful.resourcefulconfig.client.screens.base.OverlayScreen;
 import com.teamresourceful.resourcefulconfig.client.utils.State;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -45,8 +52,8 @@ public class ColorOptionWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON, getX(), getY(), this.width, this.height);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON, getX(), getY(), this.width, this.height);
         graphics.fill(getX() + 1, getY() + 1, getX() + this.width - 1, getY() + this.height - 1, this.getter.getAsInt());
         this.applyCursor(graphics);
     }
@@ -119,10 +126,10 @@ public class ColorOptionWidget extends BaseWidget {
         }
 
         @Override
-        public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-            super.extractBackground(graphics, mouseX, mouseY, partialTicks);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.ACCENT, this.x, this.y, this.width, this.height);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON, this.x + 1, this.y + 1, this.width - 2, this.height - 2);
+        public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+            super.extractBackground(graphics);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.ACCENT, this.x, this.y, this.width, this.height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON, this.x + 1, this.y + 1, this.width - 2, this.height - 2);
         }
 
         @Override

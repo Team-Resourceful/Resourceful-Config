@@ -7,8 +7,8 @@ import com.teamresourceful.resourcefulconfig.client.components.options.text.mult
 import com.teamresourceful.resourcefulconfig.client.screens.base.ModalOverlay;
 import com.teamresourceful.resourcefulconfig.client.utils.State;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Consumer;
@@ -31,9 +31,9 @@ public class MultilineStringOptionWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 ModSprites.ofButton(this.isHovered()),
                 getX(),
                 getY(),
@@ -44,7 +44,7 @@ public class MultilineStringOptionWidget extends BaseWidget {
         int contentWidth = font.width(UIConstants.EDIT) + SPACING + SIZE;
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 ModSprites.EDIT,
                 getX() + (getWidth() - contentWidth) / 2, getY() + PADDING,
                 SIZE, SIZE
@@ -93,11 +93,11 @@ public class MultilineStringOptionWidget extends BaseWidget {
         }
 
         @Override
-        public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-            super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+        public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+            super.extractBackground(graphics);
 
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     ModSprites.BUTTON,
                     left,
                     top,

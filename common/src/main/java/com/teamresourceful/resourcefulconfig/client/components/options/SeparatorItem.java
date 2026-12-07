@@ -14,8 +14,8 @@ public class SeparatorItem extends OptionItem {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
         graphics.fill(this.getX() + PADDING, this.getBottom() - 3, this.getRight() - PADDING, this.getBottom() - 2, UIConstants.TEXT_PARAGRAPH);
     }
 }

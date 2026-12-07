@@ -3,8 +3,8 @@ package com.teamresourceful.resourcefulconfig.client.components.options.types;
 import com.teamresourceful.resourcefulconfig.client.components.ModSprites;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import org.jetbrains.annotations.NotNull;
 
@@ -47,17 +47,17 @@ public class NumberOptionWidget<T extends Number> extends EditBox implements Res
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         updateIfFocused();
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON, getX(), getY(), this.width, this.height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON, getX(), getY(), this.width, this.height);
 
         graphics.enableScissor(getX() + 4, getY() + 4, getX() + this.width - 4, getY() + this.height - 4);
 
         var pose = graphics.pose();
         pose.pushMatrix();
         pose.translate(4, 4);
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractWidgetRenderState(graphics);
         pose.popMatrix();
 
         graphics.disableScissor();

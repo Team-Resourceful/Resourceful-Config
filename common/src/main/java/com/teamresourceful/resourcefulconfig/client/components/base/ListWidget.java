@@ -58,7 +58,7 @@ public class ListWidget extends ContainerWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         boolean showsScrollBar = this.lastHeight > this.height;
         int actualWidth = getWidth() - (showsScrollBar ? SCROLLBAR_WIDTH + 4 : 0);
 
@@ -72,7 +72,7 @@ public class ListWidget extends ContainerWidget {
             item.setX(getX());
             item.setY(y);
 
-            item.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            item.extractRenderState(graphics);
             y += item.getHeight();
             this.lastHeight += item.getHeight();
         }
@@ -83,6 +83,10 @@ public class ListWidget extends ContainerWidget {
             int scrollBarHeight = (int) ((this.height / (double) this.lastHeight) * this.height) - SCROLLBAR_PADDING * 2;
             int scrollBarX = this.getX() + this.width - SCROLLBAR_WIDTH - 1;
             int scrollBarY = this.getY() + SCROLLBAR_PADDING + (int) ((this.scroll / (double) this.lastHeight) * this.height);
+
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+
             var scrollbarHovered = this.isMouseOver(mouseX, mouseY) && mouseX >= scrollBarX && mouseX <= scrollBarX + SCROLLBAR_WIDTH && mouseY >= scrollBarY && mouseY <= scrollBarY + scrollBarHeight;
             int scrollBarColor = scrollbarHovered ? 0xFFF0F0F0 : 0xFFC0C0C0;
             graphics.fill(scrollBarX, scrollBarY, scrollBarX + SCROLLBAR_WIDTH, scrollBarY + scrollBarHeight, scrollBarColor);
@@ -97,7 +101,7 @@ public class ListWidget extends ContainerWidget {
         if (this.scrolling) {
             double scrollBarHeight = (this.height / (double) this.lastHeight) * this.height;
             double scrollBarDragY = dragY / (this.height - scrollBarHeight);
-            this.scroll = Mth.clamp(
+            this.scroll = Math.clamp(
                     this.scroll + scrollBarDragY * this.lastHeight, 0,
                     Math.max(0, this.lastHeight - this.height + OVERSCROLL)
             );
@@ -108,7 +112,7 @@ public class ListWidget extends ContainerWidget {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        this.scroll = Mth.clamp(this.scroll - scrollY * 10, 0, Math.max(0, this.lastHeight - this.height + OVERSCROLL));
+        this.scroll = Math.clamp(this.scroll - scrollY * 10, 0, Math.max(0, this.lastHeight - this.height + OVERSCROLL));
         return true;
     }
 
@@ -157,7 +161,7 @@ public class ListWidget extends ContainerWidget {
 
     protected void updateScrollBar() {
         updateLastHeight();
-        this.scroll = Mth.clamp(this.scroll, 0, Math.max(0, this.lastHeight - this.height + OVERSCROLL));
+        this.scroll = Math.clamp(this.scroll, 0, Math.max(0, this.lastHeight - this.height + OVERSCROLL));
     }
 
     public interface Item extends GuiEventListener, Renderable, NarratableEntry, LayoutElement {

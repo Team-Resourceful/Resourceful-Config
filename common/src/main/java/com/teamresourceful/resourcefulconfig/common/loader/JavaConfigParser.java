@@ -1,6 +1,11 @@
 package com.teamresourceful.resourcefulconfig.common.loader;
 
-import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.annotations.Category;
+import com.teamresourceful.resourcefulconfig.api.annotations.Config;
+import com.teamresourceful.resourcefulconfig.api.annotations.ConfigButton;
+import com.teamresourceful.resourcefulconfig.api.annotations.ConfigEntry;
+import com.teamresourceful.resourcefulconfig.api.annotations.ConfigObject;
+import com.teamresourceful.resourcefulconfig.api.annotations.ConfigOption;
 import com.teamresourceful.resourcefulconfig.api.loader.ConfigParser;
 import com.teamresourceful.resourcefulconfig.api.types.ResourcefulConfig;
 import com.teamresourceful.resourcefulconfig.api.types.ResourcefulConfigElement;
@@ -14,7 +19,11 @@ import com.teamresourceful.resourcefulconfig.common.loader.elements.ParsedEntryE
 import com.teamresourceful.resourcefulconfig.common.loader.elements.ParsedListEntryElement;
 import com.teamresourceful.resourcefulconfig.common.loader.elements.ParsedObjectEntryElement;
 import com.teamresourceful.resourcefulconfig.common.loader.elements.ParsedSeparator;
-import com.teamresourceful.resourcefulconfig.common.loader.entries.*;
+import com.teamresourceful.resourcefulconfig.common.loader.entries.ParsedInstanceEntry;
+import com.teamresourceful.resourcefulconfig.common.loader.entries.ParsedListEntry;
+import com.teamresourceful.resourcefulconfig.common.loader.entries.ParsedListObjectEntry;
+import com.teamresourceful.resourcefulconfig.common.loader.entries.ParsedObjectEntry;
+import com.teamresourceful.resourcefulconfig.common.loader.entries.ParsedObservableEntry;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.lang.annotation.Annotation;

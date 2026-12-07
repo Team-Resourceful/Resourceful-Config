@@ -11,12 +11,12 @@ import com.teamresourceful.resourcefulconfig.client.components.base.SpriteButton
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.EqualSpacingLayout;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.jetbrains.annotations.NotNull;
 
 public class HeaderContentWidget extends ContainerWidget {
@@ -90,9 +90,9 @@ public class HeaderContentWidget extends ContainerWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.CONTAINER, getX(), getY(), width, height);
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.CONTAINER, getX(), getY(), width, height);
+        super.extractWidgetRenderState(graphics);
     }
 
     @Override

@@ -9,12 +9,13 @@ import com.teamresourceful.resourcefulconfig.client.utils.State;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.IMEPreeditOverlay;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.PreeditEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -84,7 +85,7 @@ public class MultilineTextBox extends BaseWidget {
     }
 
     protected void setScroll(double scroll) {
-        this.scroll = Mth.clamp(scroll, 0, Math.max(0, this.lastHeight - (this.height - 8)));
+        this.scroll = Math.clamp(scroll, 0, Math.max(0, this.lastHeight - (this.height - 8)));
     }
 
     protected void changeScroll(double delta) {
@@ -92,12 +93,12 @@ public class MultilineTextBox extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         if (!this.isVisible()) return;
 
         var texture = ModSprites.BUTTON;
 
-        graphics.blitSprite(RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND, texture, getX(), getY(), getWidth(), getHeight());
+        graphics.blitSprite(GuiPipeline.OPAQUE_TEXTURED_BACKGROUND, texture, getX(), getY(), getWidth(), getHeight());
 
         boolean renderScrollbar = this.lastHeight > this.height - 8;
 
@@ -117,7 +118,7 @@ public class MultilineTextBox extends BaseWidget {
 
             var scrollBarHeight = (int) ((this.height - 8) / (double) this.lastHeight * (this.height - 8));
             var scrollBarY = (int) ((this.scroll / (double) this.lastHeight) * (this.height - 8));
-            this.scrollbarHovered = mouseX >= minX - 2 && mouseX < maxX + 2;
+            this.scrollbarHovered = graphics.mouseX() >= minX - 2 && graphics.mouseY() < maxX + 2;
 
             graphics.fill(
                     minX, getY() + 4 + scrollBarY,

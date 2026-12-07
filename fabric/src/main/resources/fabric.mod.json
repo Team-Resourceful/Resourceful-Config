@@ -15,8 +15,8 @@
     "license": "MIT",
     "environment": "*",
     "depends": {
-        "fabricloader": ">=0.14.21",
-        "minecraft": ">=26.3"
+        "fabricloader": ">=0.19",
+        "minecraft": "26.4.x"
     },
     "mixins": [
         "resourcefulconfig.mixins.json"

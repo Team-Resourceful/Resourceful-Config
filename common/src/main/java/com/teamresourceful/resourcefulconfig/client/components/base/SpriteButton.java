@@ -3,11 +3,11 @@ package com.teamresourceful.resourcefulconfig.client.components.base;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import com.teamresourceful.resourcefulconfig.client.components.ModSprites;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -33,11 +33,11 @@ public class SpriteButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(@NotNull GuiGraphicsExtractor graphics, int i, int i1, float partialTicks) {
+    protected void extractContents(@NotNull GuiGraphicsExtractor graphics) {
         Identifier button = this.isHovered() && this.isActive() ? ModSprites.BUTTON_HOVER : ModSprites.BUTTON;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, button, getX(), getY(), getWidth(), getHeight());
+        graphics.blitSprite(GuiPipeline.TEXTURED, button, getX(), getY(), getWidth(), getHeight());
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             this.sprite,
             getX() + this.padding, getY() + this.padding,
             getWidth() - this.padding * 2, getHeight() - this.padding * 2

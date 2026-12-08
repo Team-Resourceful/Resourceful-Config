@@ -16,7 +16,7 @@
     "environment": "*",
     "depends": {
         "fabricloader": ">=0.19",
-        "minecraft": "26.4.x"
+        "minecraft": ">=26.4"
     },
     "mixins": [
         "resourcefulconfig.mixins.json"

@@ -2,19 +2,17 @@ package com.teamresourceful.resourcefulconfig.client.components.options.types.co
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.teamresourceful.resourcefulconfig.client.components.base.BaseWidget;
 import com.teamresourceful.resourcefulconfig.mixins.client.GuiGraphicsExtractorAccessor;
 import net.minecraft.Optionull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2f;
@@ -29,7 +27,7 @@ public class SaturationBrightnessSelector extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         HsbColor color = state.get();
 
         int posX = Math.round(color.saturation() * this.getWidth());
@@ -68,8 +66,8 @@ public class SaturationBrightnessSelector extends BaseWidget {
         if (x < 0 || x >= this.getWidth() || y < 0 || y >= this.getHeight()) return false;
         this.state.set(HsbColor.of(
                 this.state.get().hue(),
-                Mth.clamp(x / (float) this.getWidth(), 0f, 1f),
-                1 - Mth.clamp(y / (float) this.getHeight(), 0f, 1f),
+                Math.clamp(x / (float) this.getWidth(), 0f, 1f),
+                1 - Math.clamp(y / (float) this.getHeight(), 0f, 1f),
                 255
         ));
         return true;
@@ -109,15 +107,15 @@ public class SaturationBrightnessSelector extends BaseWidget {
 
         @Override
         public void buildVertices(@NotNull VertexConsumer consumer) {
-            consumer.addVertexWith2DPose(this.pose(), (float)this.x0(), (float)this.y0()).setColor(this.col1());
-            consumer.addVertexWith2DPose(this.pose(), (float)this.x0(), (float)this.y1()).setColor(this.col3());
-            consumer.addVertexWith2DPose(this.pose(), (float)this.x1(), (float)this.y1()).setColor(this.col4());
-            consumer.addVertexWith2DPose(this.pose(), (float)this.x1(), (float)this.y0()).setColor(this.col2());
+            consumer.addVertexWith2DPose(this.pose(), (float) this.x0(), (float) this.y0()).setColor(this.col1());
+            consumer.addVertexWith2DPose(this.pose(), (float) this.x0(), (float) this.y1()).setColor(this.col3());
+            consumer.addVertexWith2DPose(this.pose(), (float) this.x1(), (float) this.y1()).setColor(this.col4());
+            consumer.addVertexWith2DPose(this.pose(), (float) this.x1(), (float) this.y0()).setColor(this.col2());
         }
 
         @Override
-        public @NotNull RenderPipeline pipeline() {
-            return RenderPipelines.GUI;
+        public @NotNull GuiPipeline pipeline() {
+            return GuiPipeline.DEFAULT;
         }
 
         @Override

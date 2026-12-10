@@ -62,23 +62,23 @@ public class DraggableList<T> extends ListWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
 
-        if (!this.isMouseOver(mouseX, mouseY) && this.draggingIndex != -1 && !this.leftMouseDown) {
+        if (!this.isMouseOver(graphics.mouseX(), graphics.mouseY()) && this.draggingIndex != -1 && !this.leftMouseDown) {
             this.draggingIndex = -1;
         }
 
         graphics.enableScissor(getX(), getY(), getX() + width, getY() + height);
-        extractPossiblePositionLine(graphics, mouseX, mouseY);
+        extractPossiblePositionLine(graphics);
         graphics.disableScissor();
 
-        extractDraggedItem(graphics, mouseX, mouseY);
+        extractDraggedItem(graphics);
     }
 
-    private void extractPossiblePositionLine(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractPossiblePositionLine(GuiGraphicsExtractor graphics) {
         if (this.draggingIndex == -1) return;
-        int hoveredIndex = this.getItemOver(mouseX, mouseY);
+        int hoveredIndex = this.getItemOver(graphics.mouseX(), graphics.mouseY());
         if (hoveredIndex != this.draggingIndex && hoveredIndex != -1) {
             Item hoveredItem = this.items.get(hoveredIndex);
             boolean isAbove = hoveredIndex < this.draggingIndex;
@@ -91,16 +91,16 @@ public class DraggableList<T> extends ListWidget {
         }
     }
 
-    private void extractDraggedItem(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractDraggedItem(GuiGraphicsExtractor graphics) {
         if (this.draggingIndex == -1) return;
         Item item = this.items.get(this.draggingIndex);
         if (!(item instanceof DraggableItem<?> draggableItem)) return;
 
         graphics.nextStratum();
 
-        int x = (int) (mouseX - this.draggingOffset.x);
-        int y = (int) (mouseY - this.draggingOffset.y);
-        draggableItem.extract(graphics, x, y, mouseX, mouseY, DraggableFlags.HOVERED | DraggableFlags.FADE_OUT);
+        int x = (int) (graphics.mouseX() - this.draggingOffset.x);
+        int y = (int) (graphics.mouseY() - this.draggingOffset.y);
+        draggableItem.extract(graphics, x, y, DraggableFlags.HOVERED | DraggableFlags.FADE_OUT);
     }
 
     public int getItemOver(double mouseX, double mouseY) {

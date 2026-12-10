@@ -8,11 +8,10 @@ import com.teamresourceful.resourcefulconfig.client.components.options.range.Opt
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -64,15 +63,18 @@ public class RangeOptionWidget extends BaseWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         updateIfFocused();
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON, getX(), getY(), this.width, this.height);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON_HOVER, getX() + this.padding, getY() + 5, this.width - this.padding * 2, this.height - 10);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON, getX(), getY(), this.width, this.height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON_HOVER, getX() + this.padding, getY() + 5, this.width - this.padding * 2, this.height - 10);
 
         int sliderX = getX() + this.padding + (int) ((this.width - this.padding * 2) * this.getter.getAsDouble()) - (this.height - 6) / 2;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.CONTAINER, sliderX, getY() + 4, this.height - 8, this.height - 8);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.CONTAINER, sliderX, getY() + 4, this.height - 8, this.height - 8);
 
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        
         Component tooltip = null;
 
         if (mouseX >= getX() + this.padding && mouseX <= getX() + this.width - this.padding && mouseY >= getY() + 4 && mouseY <= getY() + this.height - 4) {
@@ -80,7 +82,7 @@ public class RangeOptionWidget extends BaseWidget {
             this.applyCursor(graphics);
         }
 
-        if (isHoveredOrFocused() && this.canBeFocused) {
+        if (isHighlighted() && this.canBeFocused) {
             var renderer = graphics.textRendererForWidget(
                     this,
                     GuiGraphicsExtractor.HoveredTextEffects.NONE
@@ -114,11 +116,11 @@ public class RangeOptionWidget extends BaseWidget {
 
     public void updateIfFocused() {
         if (!this.canBeFocused) return;
-        if (this.width != FOCUSED_WIDTH && isHoveredOrFocused()) {
+        if (this.width != FOCUSED_WIDTH && isHighlighted()) {
             setWidth(FOCUSED_WIDTH);
             setX(getX() - FOCUSED_EXTRA_WIDTH);
             this.padding = PADDING;
-        } else if (this.width != WIDTH && !isHoveredOrFocused()) {
+        } else if (this.width != WIDTH && !isHighlighted()) {
             setWidth(WIDTH);
             setX(getX() + FOCUSED_EXTRA_WIDTH);
             this.padding = PADDING / 4;
@@ -167,7 +169,7 @@ public class RangeOptionWidget extends BaseWidget {
                     double step = event.isLeft() ? -this.step : this.step;
                     step *= event.hasShiftDown() ? 10 : 1;
                     double value = (this.getter.getAsDouble() + step) / (float) (this.width - 8);
-                    this.setter.accept(Mth.clamp(value, 0.0D, 1.0D));
+                    this.setter.accept(Math.clamp(value, 0.0D, 1.0D));
                     return true;
                 }
             }
@@ -180,7 +182,7 @@ public class RangeOptionWidget extends BaseWidget {
         if (!this.isFocused()) return;
         double correctX = mouseX - (this.getX() + this.padding);
         double value = correctX / (double) (this.getWidth() - this.padding * 2);
-        this.setter.accept(Mth.clamp(value, 0.0D, 1.0D));
+        this.setter.accept(Math.clamp(value, 0.0D, 1.0D));
     }
 
 

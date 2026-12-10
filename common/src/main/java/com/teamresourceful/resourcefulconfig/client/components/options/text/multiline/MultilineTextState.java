@@ -5,7 +5,6 @@ import com.teamresourceful.resourcefulconfig.client.utils.ListenableState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Whence;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -59,7 +58,7 @@ class MultilineTextState {
 
 	protected void deleteText(int i) {
 		if (!this.hasSelection()) {
-			this.selectCursor = Mth.clamp(this.cursor + i, 0, this.value.length());
+			this.selectCursor = Math.clamp(this.cursor + i, 0, this.value.length());
 		}
 
 		this.insertText("");
@@ -100,7 +99,7 @@ class MultilineTextState {
 				this.cursor = this.value.length() + i;
 		}
 
-		this.cursor = Mth.clamp(this.cursor, 0, this.value.length());
+		this.cursor = Math.clamp(this.cursor, 0, this.value.length());
 		if (!this.selecting && !Minecraft.getInstance().hasShiftDown()) {
 			this.selectCursor = this.cursor;
 		}
@@ -136,14 +135,14 @@ class MultilineTextState {
 		if (line < 0) {
 			throw new IllegalStateException("Cursor is not within text (cursor = " + this.cursor + ", length = " + this.value.length() + ")");
 		}
-		return this.lines.get(Mth.clamp(line + i, 0, this.lines.size() - 1));
+		return this.lines.get(Math.clamp(line + i, 0, this.lines.size() - 1));
 	}
 
 	protected int getPreviousWordStart() {
 		if (this.value.isEmpty()) {
 			return 0;
 		} else {
-			int i = Mth.clamp(this.cursor, 0, this.value.length() - 1);
+			int i = Math.clamp(this.cursor, 0, this.value.length() - 1);
 
 			while (i > 0 && Character.isWhitespace(this.value.charAt(i - 1))) {
 				i--;
@@ -161,7 +160,7 @@ class MultilineTextState {
 		if (this.value.isEmpty()) {
 			return 0;
 		} else {
-			int start = Mth.clamp(this.cursor, 0, this.value.length() - 1);
+			int start = Math.clamp(this.cursor, 0, this.value.length() - 1);
 
 			while (start < this.value.length() && !Character.isWhitespace(this.value.charAt(start))) {
 				start++;

@@ -17,7 +17,7 @@ public class AlphaSelector extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         HsbColor color = state.get();
 
         int size = Math.min(getWidth(), getHeight()) / 2;
@@ -48,7 +48,7 @@ public class AlphaSelector extends BaseWidget {
     public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean bl) {
         if (event.input() != InputConstants.MOUSE_BUTTON_LEFT) return false;
         if (!isMouseOver(event.x(), event.y())) return false;
-        float alpha = Mth.clamp((float) (event.x() - getX()) / (float) getWidth(), 0f, 1f);
+        float alpha = Math.clamp((float) (event.x() - getX()) / (float) getWidth(), 0f, 1f);
         this.state.set(this.state.get().withAlpha(Mth.ceil(alpha * 255f)));
         return true;
     }

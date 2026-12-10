@@ -9,9 +9,8 @@ import com.teamresourceful.resourcefulconfig.client.components.base.BaseWidget;
 import com.teamresourceful.resourcefulconfig.client.components.base.ListWidget;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.NotNull;
@@ -31,24 +30,27 @@ public class DraggableItem<T> extends BaseWidget implements ListWidget.Item {
         this.remove = remove;
     }
 
-    public void extract(GuiGraphicsExtractor graphics, int x, int y, int mouseX, int mouseY, @MagicConstant(flagsFromClass = DraggableFlags.class) int flags) {
+    public void extract(GuiGraphicsExtractor graphics, int x, int y, @MagicConstant(flagsFromClass = DraggableFlags.class) int flags) {
         var hovered = (flags & DraggableFlags.HOVERED) != 0;
         var dragging = (flags & DraggableFlags.DRAGGING) != 0;
         var canDelete = (flags & DraggableFlags.CAN_DELETE) != 0;
         var fadeOut = (flags & DraggableFlags.FADE_OUT) != 0;
 
+        var mouseX = graphics.mouseX();
+        var mouseY = graphics.mouseY();
+
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 ModSprites.ofButton(hovered && !dragging),
                 x, y, getWidth(), getHeight(), fadeOut ? 0x80FFFFFF : -1
         );
         if (!dragging && hovered) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.DRAGGABLE, x + 4, y + 4, 8, 8, fadeOut ? 0x80FFFFFF : -1);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.DRAGGABLE, x + 4, y + 4, 8, 8, fadeOut ? 0x80FFFFFF : -1);
         }
         if (!dragging && hovered) {
             boolean hoveringDelete = x + getWidth() - 16 <= mouseX;
             if (canDelete) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.DELETE, x + getWidth() - 12, y + 4, 8, 8, fadeOut ? 0x80FFFFFF : -1);
+                graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.DELETE, x + getWidth() - 12, y + 4, 8, 8, fadeOut ? 0x80FFFFFF : -1);
                 if (this.minecraft.gui.screen() != null && hoveringDelete) {
                     graphics.setTooltipForNextFrame(UIConstants.REMOVE, mouseX, mouseY);
                 }
@@ -83,16 +85,16 @@ public class DraggableItem<T> extends BaseWidget implements ListWidget.Item {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         if (this.list.isDraggingItem() && this.list.getDraggingItem() == this) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.ofButton(true), getX() + 1, getY(), getWidth() - 1, getHeight());
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.ofButton(true), getX() + 1, getY(), getWidth() - 1, getHeight());
         } else {
             int flags = 0;
             if (this.isHovered()) flags |= DraggableFlags.HOVERED;
             if (this.list.isDraggingItem()) flags |= DraggableFlags.DRAGGING;
             if (this.list.canDelete()) flags |= DraggableFlags.CAN_DELETE;
 
-            extract(graphics, getX(), getY(), mouseX, mouseY, flags);
+            extract(graphics, getX(), getY(),  flags);
         }
     }
 

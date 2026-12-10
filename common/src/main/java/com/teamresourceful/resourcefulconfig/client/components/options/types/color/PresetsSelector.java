@@ -8,9 +8,9 @@ import com.teamresourceful.resourcefulconfig.client.components.options.types.Col
 import com.teamresourceful.resourcefulconfig.client.utils.State;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -68,9 +68,12 @@ public class PresetsSelector extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.ACCENT, this.getX(), this.getY(), this.getWidth(), this.getHeight());
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON, this.getX() + 1, this.getX() + 1, this.getWidth() - 2, this.getHeight() - 2);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.ACCENT, this.getX(), this.getY(), this.getWidth(), this.getHeight());
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON, this.getX() + 1, this.getX() + 1, this.getWidth() - 2, this.getHeight() - 2);
+
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         int size = (this.getWidth() - 18) / 8;
 

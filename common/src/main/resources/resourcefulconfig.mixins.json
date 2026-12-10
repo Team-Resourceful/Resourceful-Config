@@ -4,8 +4,8 @@
   "package": "com.teamresourceful.resourcefulconfig.mixins",
   "compatibilityLevel": "JAVA_17",
   "client": [
-    "client.GuiMixin",
-    "client.GuiGraphicsExtractorAccessor"
+    "client.GuiGraphicsExtractorAccessor",
+    "client.GuiMixin"
   ],
   "injectors": {
     "defaultRequire": 1

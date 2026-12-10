@@ -8,10 +8,9 @@ import com.teamresourceful.resourcefulconfig.client.components.base.ListWidget;
 import com.teamresourceful.resourcefulconfig.client.screens.base.OverlayScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -40,8 +39,8 @@ public class SelectWidget<T> extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.ofButton(this.isHovered()), getX(), getY(), getWidth(), getHeight());
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.ofButton(this.isHovered()), getX(), getY(), getWidth(), getHeight());
 
         graphics.textRendererForWidget(
                 this,
@@ -52,7 +51,7 @@ public class SelectWidget<T> extends BaseWidget {
                 getY() + 4, getY() + getHeight() - 4
         );
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.DROPDOWN_CHEVRON, getX() + getWidth() - 12, getY() + 4, 8, 8);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.DROPDOWN_CHEVRON, getX() + getWidth() - 12, getY() + 4, 8, 8);
 
         this.applyCursor(graphics);
     }
@@ -136,10 +135,10 @@ public class SelectWidget<T> extends BaseWidget {
         }
 
         @Override
-        public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.ACCENT, getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON, getX(), getY(), getWidth(), getHeight());
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+        public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.ACCENT, getX() - 1, getY() - 1, getWidth() + 2, getHeight() + 2);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON, getX(), getY(), getWidth(), getHeight());
+            super.extractWidgetRenderState(graphics);
         }
     }
 
@@ -157,14 +156,14 @@ public class SelectWidget<T> extends BaseWidget {
         }
 
         public int effectiveWidth() {
-            return Mth.clamp(Minecraft.getInstance().font.width(Translatable.toComponent(this.option)) + 20, MIN_WIDTH, MAX_WIDTH);
+            return Math.clamp(Minecraft.getInstance().font.width(Translatable.toComponent(this.option)) + 20, MIN_WIDTH, MAX_WIDTH);
         }
 
         @Override
-        protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.ofButton(this.isHovered()), getX() + 1, getY(), getWidth() - 1, getHeight());
+        protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.ofButton(this.isHovered()), getX() + 1, getY(), getWidth() - 1, getHeight());
             if (this.selected.getAsBoolean()) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.CHECK, getX() + 4, getY() + 2, 8, 8);
+                graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.CHECK, getX() + 4, getY() + 2, 8, 8);
             }
             int color = this.isHovered() ? UIConstants.TEXT_TITLE : UIConstants.TEXT_PARAGRAPH;
 

@@ -11,7 +11,8 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
@@ -23,9 +24,9 @@ public class EyedropperButton extends SpriteButton {
         super(12, 12, 2, ModSprites.EYE_DROPPER, () -> {
             Minecraft minecraft = Minecraft.getInstance();
             Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
-                DynamicTexture texture = new DynamicTexture(() -> "Resourceful Config Eyedropper Screenshot", image);
-                minecraft.getTextureManager().register(SCREEN_TEXTURE, texture);
-                minecraft.gui.setScreen(new Overlay(minecraft.gui.screen(), texture.getPixels(), state));
+                TextureResources texture = TextureResources.from2dImage(() -> "Resourceful Config Eyedropper Screenshot", image);
+                minecraft.getTextureManager().registerProvider(SCREEN_TEXTURE, new ExternalTextureProvider(texture));
+                minecraft.gui.setScreen(new Overlay(minecraft.gui.screen(), image, state));
             });
         }, null);
     }
@@ -42,10 +43,13 @@ public class EyedropperButton extends SpriteButton {
         }
 
         @Override
-        public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
             double guiScale = Minecraft.getInstance().getWindow().getGuiScale();
 
             graphics.blit(SCREEN_TEXTURE, 0, 0, this.width, this.height, 0f, 1f, 0f, 1f);
+
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
 
             int x = mouseX - 5;
             int y = mouseY - 5;

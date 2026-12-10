@@ -9,8 +9,8 @@ import com.teamresourceful.resourcefulconfig.client.components.base.BaseWidget;
 import com.teamresourceful.resourcefulconfig.client.components.base.ListWidget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.jetbrains.annotations.NotNull;
 
 public class CategoryItem extends BaseWidget implements ListWidget.Item {
@@ -29,9 +29,9 @@ public class CategoryItem extends BaseWidget implements ListWidget.Item {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         if (this.isHovered()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModSprites.BUTTON_HOVER, getX() + 1, getY(), getWidth() - 2, getHeight());
+            graphics.blitSprite(GuiPipeline.TEXTURED, ModSprites.BUTTON_HOVER, getX() + 1, getY(), getWidth() - 2, getHeight());
         }
         int color = this.isHovered() ? UIConstants.TEXT_TITLE : UIConstants.TEXT_PARAGRAPH;
 

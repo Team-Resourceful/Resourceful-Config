@@ -42,8 +42,8 @@ public abstract class OverlayScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        this.background.extractRenderStateWithTooltipAndSubtitles(graphics, -1, -1, partialTicks);
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+        graphics.extractWithoutMouse(() -> this.background.extractRenderStateWithTooltipAndSubtitles(graphics));
         graphics.nextStratum();
     }
 

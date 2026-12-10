@@ -7,7 +7,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulconfig.web.info.UserJwtPayload;
 import net.minecraft.core.UUIDUtil;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
 public record IfValidator(Set<UUID> uuids, Validator ifTrue, Optional<Validator> ifFalse) implements Validator {
 

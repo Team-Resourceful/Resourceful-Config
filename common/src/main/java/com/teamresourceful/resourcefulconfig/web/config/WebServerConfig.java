@@ -2,7 +2,10 @@ package com.teamresourceful.resourcefulconfig.web.config;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.teamresourceful.resourcefulconfig.web.config.validators.*;
+import com.teamresourceful.resourcefulconfig.web.config.validators.IfValidator;
+import com.teamresourceful.resourcefulconfig.web.config.validators.PasswordValidator;
+import com.teamresourceful.resourcefulconfig.web.config.validators.Validator;
+import com.teamresourceful.resourcefulconfig.web.config.validators.Validators;
 import com.teamresourceful.resourcefulconfig.web.info.UserJwtPayload;
 
 import java.util.Optional;

@@ -25,7 +25,7 @@ class MultilineTextInput extends MultilineTextState {
         if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             int lineX = Mth.floor(mouseX);
             int lineY = Mth.floor(mouseY / 9.0);
-            MultilineStringView line = this.lines.get(Mth.clamp(lineY, 0, this.lines.size() - 1));
+            MultilineStringView line = this.lines.get(Math.clamp(lineY, 0, this.lines.size() - 1));
             int k = this.font.plainSubstrByWidth(this.value.substring(line.start(), line.end()), lineX).length();
             this.seekCursor(Whence.ABSOLUTE, line.start() + k);
             return true;

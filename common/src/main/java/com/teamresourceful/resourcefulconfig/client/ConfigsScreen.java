@@ -65,7 +65,7 @@ public class ConfigsScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, this.width, this.height, UIConstants.BACKGROUND);
     }
 

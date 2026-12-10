@@ -17,7 +17,7 @@ public class HueSelector extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         for (int i = 0; i < getWidth(); i++) {
             graphics.fill(
                     getX() + i, getY(),
@@ -34,7 +34,7 @@ public class HueSelector extends BaseWidget {
     public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean bl) {
         if (event.input() != InputConstants.MOUSE_BUTTON_LEFT) return false;
         if (!isMouseOver(event.x(), event.y())) return false;
-        float hue = Mth.clamp((float) (event.x() - getX()) / (float) getWidth(), 0f, 1f);
+        float hue = Math.clamp((float) (event.x() - getX()) / (float) getWidth(), 0f, 1f);
         this.state.set(this.state.get().withHue(hue));
         return true;
     }

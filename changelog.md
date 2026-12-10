@@ -1,1 +1,1 @@
-- Fix mixin name clashing causing crash with other mods (Noobanidus)
+- Update to 26.4 (j10a1n15)

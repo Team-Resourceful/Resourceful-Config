@@ -116,7 +116,7 @@ public class MultilineTextBox extends BaseWidget {
 
             var scrollBarHeight = (int) ((this.height - 8) / (double) this.lastHeight * (this.height - 8));
             var scrollBarY = (int) ((this.scroll / (double) this.lastHeight) * (this.height - 8));
-            this.scrollbarHovered = graphics.mouseX() >= minX - 2 && graphics.mouseY() < maxX + 2;
+            this.scrollbarHovered = graphics.mouseX() >= minX - 2 && graphics.mouseX() < maxX + 2;
 
             graphics.fill(
                     minX, getY() + 4 + scrollBarY,

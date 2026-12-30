@@ -57,6 +57,7 @@ public class ObjectOptionWidget extends BaseWidget {
     private static class ObjectEditOverlay extends ModalOverlay {
 
         private final ResourcefulConfigObjectEntry entry;
+        private OptionsListWidget optionsList = null;
 
         protected ObjectEditOverlay(ResourcefulConfigObjectEntry entry) {
             super();
@@ -66,12 +67,19 @@ public class ObjectOptionWidget extends BaseWidget {
         }
 
         @Override
+        protected void rebuildWidgets() {
+            OptionsListWidget oldList = this.optionsList;
+            super.rebuildWidgets();
+            this.optionsList.update(oldList);
+        }
+
+        @Override
         protected void init() {
             super.init();
 
-            OptionsListWidget list = addRenderableWidget(new OptionsListWidget(this.contentWidth, this.contentHeight));
-            list.setPosition(this.left, this.top);
-            Options.populateOptions(list, this.entry.elements());
+            this.optionsList = addRenderableWidget(new OptionsListWidget(this.contentWidth, this.contentHeight));
+            this.optionsList.setPosition(this.left, this.top);
+            Options.populateOptions(this.optionsList, this.entry.elements());
         }
     }
 }

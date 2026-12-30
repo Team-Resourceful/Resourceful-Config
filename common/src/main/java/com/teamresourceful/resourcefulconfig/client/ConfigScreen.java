@@ -50,9 +50,13 @@ public class ConfigScreen extends Screen implements CloseableScreen {
 
     @Override
     protected void rebuildWidgets() {
-        OptionsListWidget oldList = this.optionsList;
+        OptionsListWidget oldOptionsList = this.optionsList;
+        CategoriesListWidget oldCategoriesList = this.categoriesList;
         super.rebuildWidgets();
-        this.optionsList.update(oldList);
+        this.optionsList.update(oldOptionsList);
+        if (this.categoriesList != null) {
+            this.categoriesList.update(oldCategoriesList);
+        }
     }
 
     @Override

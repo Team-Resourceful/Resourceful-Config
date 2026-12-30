@@ -207,4 +207,61 @@ public final class DemoConfig {
 
     @ConfigEntry(id = "demoList2")
     public static final List<String> demoList2 = new ArrayList<>(List.of("Hello", "World"));
+
+    @ConfigEntry(id = "demoUnionList")
+    @ListUnion({
+            @ListUnion.Variant(id = "text", type = DemoUnionText.class),
+            @ListUnion.Variant(id = "number", type = DemoUnionNumber.class)
+    })
+    public static final List<DemoUnionEntry> demoUnionList = new ArrayList<>(List.of(
+            new DemoUnionText(),
+            new DemoUnionNumber()
+    ));
+
+    public static abstract sealed class DemoUnionEntry implements ListEntryInfoProvider permits DemoUnionText, DemoUnionNumber {
+
+        @ConfigEntry(id = "name")
+        public String name = "Entry";
+
+        @ConfigEntry(id = "enabled")
+        public boolean enabled = true;
+
+        public abstract String formatValue();
+
+        @Override
+        public Component getTitle(int index) {
+            return Component.literal(name + " (" + formatValue() + ")");
+        }
+
+        @Override
+        public Component getDescription(int index) {
+            return Component.literal("Enabled: " + enabled);
+        }
+    }
+
+    @ConfigObject
+    public static final class DemoUnionText extends DemoUnionEntry {
+
+        @ConfigEntry(id = "value")
+        public String value = "hello";
+
+        @Override
+        public String formatValue() {
+            return "\"" + value + "\"";
+        }
+    }
+
+    @ConfigObject
+    public static final class DemoUnionNumber extends DemoUnionEntry {
+
+        @ConfigEntry(id = "amount")
+        @ConfigOption.Range(min = 0, max = 100)
+        @ConfigOption.Slider
+        public int amount = 25;
+
+        @Override
+        public String formatValue() {
+            return Integer.toString(amount);
+        }
+    }
 }

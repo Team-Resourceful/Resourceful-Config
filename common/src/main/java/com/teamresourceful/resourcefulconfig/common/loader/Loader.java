@@ -10,6 +10,7 @@ import com.teamresourceful.resourcefulconfig.api.types.elements.ResourcefulConfi
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigListEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigObjectEntry;
+import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigUnionListEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigValueEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.SerializableObject;
 import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
@@ -41,10 +42,28 @@ public class Loader {
         if (entry instanceof ResourcefulConfigListEntry listEntry) {
             if (!(data instanceof JsonArray array)) return;
             listEntry.clear();
-            for (JsonElement element : array) {
-                listEntry.add();
-                ResourcefulConfigEntry itemEntry = listEntry.get(-1);
-                load(itemEntry, context, element);
+            if (listEntry instanceof ResourcefulConfigUnionListEntry unionEntry) {
+                for (JsonElement element : array) {
+                    if (!(element instanceof JsonObject wrapper) || wrapper.size() != 1) {
+                        ModUtils.log("Invalid union list element for " + context);
+                        continue;
+                    }
+                    var pair = wrapper.entrySet().iterator().next();
+                    String variantId = pair.getKey();
+                    if (!unionEntry.variants().containsKey(variantId)) {
+                        ModUtils.log("Unknown union variant '" + variantId + "' for " + context);
+                        continue;
+                    }
+                    unionEntry.add(variantId);
+                    ResourcefulConfigEntry itemEntry = unionEntry.get(-1);
+                    load(itemEntry, context + "." + variantId, pair.getValue());
+                }
+            } else {
+                for (JsonElement element : array) {
+                    listEntry.add();
+                    ResourcefulConfigEntry itemEntry = listEntry.get(-1);
+                    load(itemEntry, context, element);
+                }
             }
         } else if (entry instanceof ResourcefulConfigObjectEntry objectEntry) {
             if (objectEntry.instance() instanceof SerializableObject serializable) {

@@ -3,12 +3,15 @@ package com.teamresourceful.resourcefulconfig.client;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigListEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigObjectEntry;
+import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigUnionListEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigValueEntry;
+import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue;
 import com.teamresourceful.resourcefulconfig.client.components.ModSprites;
 import com.teamresourceful.resourcefulconfig.client.components.base.SpriteButton;
 import com.teamresourceful.resourcefulconfig.client.components.options.OptionItem;
 import com.teamresourceful.resourcefulconfig.client.components.options.Options;
 import com.teamresourceful.resourcefulconfig.client.components.options.OptionsListWidget;
+import com.teamresourceful.resourcefulconfig.client.components.options.types.DropdownWidget;
 import com.teamresourceful.resourcefulconfig.client.components.options.types.ObjectOptionWidget;
 import com.teamresourceful.resourcefulconfig.client.screens.base.CloseableScreen;
 import net.minecraft.client.Minecraft;
@@ -18,6 +21,7 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -88,8 +92,18 @@ public class ListScreen extends Screen implements CloseableScreen {
                     .sprite(ModSprites.RESET)
                     .tooltip(UIConstants.RESET)
                     .onPress(() -> {
-                        entry.remove(index);
-                        entry.add(index);
+                        if (entry instanceof ResourcefulConfigUnionListEntry unionEntry) {
+                            var variant = unionEntry.variant(index);
+                            unionEntry.remove(index);
+                            if (variant != null) {
+                                unionEntry.add(index, variant);
+                            } else {
+                                unionEntry.add(index);
+                            }
+                        } else {
+                            entry.remove(index);
+                            entry.add(index);
+                        }
                         rebuildWidgets();
                     })
                     .build());
@@ -122,16 +136,28 @@ public class ListScreen extends Screen implements CloseableScreen {
         addRenderableWidget(new StringWidget(title, font))
                 .setPosition((this.width - font.width(title)) / 2, UIConstants.PAGE_PADDING + 5);
 
-        addRenderableWidget(SpriteButton.builder(12, 12)
-                .padding(2)
-                .sprite(ModSprites.ADD)
-                .onPress(() -> {
-                    entry.add();
-                    rebuildWidgets();
-                })
-                .tooltip(UIConstants.ADD_ITEM_TOOLTIP)
-                .build()
-        ).setPosition(this.width - 16 - UIConstants.PAGE_PADDING, UIConstants.PAGE_PADDING);
+        if (entry instanceof ResourcefulConfigUnionListEntry unionEntry) {
+            List<VariantOption> options = unionEntry.variants().entrySet().stream()
+                    .map(it -> new VariantOption(it.getKey(), it.getValue()))
+                    .toList();
+            addRenderableWidget(new DropdownWidget<>(
+                    UIConstants.ADD_ITEM,
+                    options,
+                    () -> null,
+                    option -> unionEntry.add(option.id())
+            )).setPosition(this.width - 80 - UIConstants.PAGE_PADDING, UIConstants.PAGE_PADDING);
+        } else {
+            addRenderableWidget(SpriteButton.builder(12, 12)
+                    .padding(2)
+                    .sprite(ModSprites.ADD)
+                    .onPress(() -> {
+                        entry.add();
+                        rebuildWidgets();
+                    })
+                    .tooltip(UIConstants.ADD_ITEM_TOOLTIP)
+                    .build()
+            ).setPosition(this.width - 16 - UIConstants.PAGE_PADDING, UIConstants.PAGE_PADDING);
+        }
     }
 
     @Override
@@ -155,5 +181,13 @@ public class ListScreen extends Screen implements CloseableScreen {
 
     @Override
     public void onClosed(@Nullable Screen screen) {
+    }
+
+    private record VariantOption(String id, TranslatableValue title) implements StringRepresentable {
+
+        @Override
+        public @NotNull String getSerializedName() {
+            return this.title.toLocalizedString();
+        }
     }
 }

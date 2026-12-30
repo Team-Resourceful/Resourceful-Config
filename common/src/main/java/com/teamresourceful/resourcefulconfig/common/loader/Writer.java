@@ -7,6 +7,7 @@ import com.teamresourceful.resourcefulconfig.api.types.elements.ResourcefulConfi
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigListEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigObjectEntry;
+import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigUnionListEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigValueEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.SerializableObject;
 import com.teamresourceful.resourcefulconfig.api.types.options.EntryData;
@@ -65,7 +66,16 @@ public class Writer {
             JsoncArray array = new JsoncArray();
 
             for (int i = 0; i < listEntry.size(); i++) {
-                array.add(toElement(listEntry.get(i)));
+                JsoncElement element = toElement(listEntry.get(i));
+                if (listEntry instanceof ResourcefulConfigUnionListEntry unionEntry) {
+                    String variantId = unionEntry.variant(i);
+                    if (variantId == null || element == null) continue;
+                    JsoncObject wrapper = new JsoncObject();
+                    wrapper.add(variantId, element);
+                    array.add(wrapper);
+                } else {
+                    array.add(element);
+                }
             }
 
             return array;
@@ -105,7 +115,9 @@ public class Writer {
 
         final EntryData options = entry.options();
 
-        if (entry instanceof ResourcefulConfigListEntry listEntry) {
+        if (entry instanceof ResourcefulConfigUnionListEntry unionEntry) {
+            comments.add("Union Types: " + String.join(", ", unionEntry.variants().keySet()));
+        } else if (entry instanceof ResourcefulConfigListEntry listEntry) {
             comments.add("List Type: " + listEntry.objectType().getSimpleName());
         }
 

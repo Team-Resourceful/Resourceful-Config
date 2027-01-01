@@ -109,11 +109,19 @@ public class DraggableListOptionWidget<T> extends BaseWidget {
     private static class DraggableListOverlay<T> extends ModalOverlay {
 
         private final DraggableListOptionWidget<T> widget;
+        private DraggableList<T> list = null;
 
         protected DraggableListOverlay(DraggableListOptionWidget<T> widget) {
             super();
             this.widget = widget;
             this.title = UIConstants.EDIT_LIST;
+        }
+
+        @Override
+        protected void rebuildWidgets() {
+            DraggableList<T> oldList = this.list;
+            super.rebuildWidgets();
+            this.list.update(oldList);
         }
 
         protected List<T> getOptions() {
@@ -168,16 +176,16 @@ public class DraggableListOptionWidget<T> extends BaseWidget {
 
             int heading = layout.getHeight() + 4;
 
-            DraggableList<T> list = addRenderableWidget(new DraggableList<>(left + 1, top + heading, contentWidth - 2, contentHeight - heading));
-            list.addAll(this.widget.getter.get());
-            list.setOnUpdate(value -> {
+            this.list = addRenderableWidget(new DraggableList<>(left + 1, top + heading, contentWidth - 2, contentHeight - heading));
+            this.list.addAll(this.widget.getter.get());
+            this.list.setOnUpdate(value -> {
                 this.widget.setter.accept(value);
-                list.setCanDelete(this.widget.range == null || this.widget.getter.get().size() > this.widget.range.firstInt());
+                this.list.setCanDelete(this.widget.range == null || this.widget.getter.get().size() > this.widget.range.firstInt());
                 dropdown.active = this.widget.range == null || this.widget.getter.get().size() < this.widget.range.secondInt();
                 dropdown.setOptions(this.getOptions());
                 updateTitle.run();
             });
-            list.setCanDelete(this.widget.range == null || this.widget.getter.get().size() > this.widget.range.firstInt());
+            this.list.setCanDelete(this.widget.range == null || this.widget.getter.get().size() > this.widget.range.firstInt());
         }
 
         @Override

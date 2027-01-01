@@ -30,6 +30,7 @@ public class ListScreen extends Screen implements CloseableScreen {
 
     private final Screen parent;
     private final ResourcefulConfigListEntry entry;
+    private OptionsListWidget optionsList = null;
 
     public ListScreen(Screen parent, ResourcefulConfigListEntry entry) {
         super(CommonComponents.EMPTY);
@@ -38,14 +39,21 @@ public class ListScreen extends Screen implements CloseableScreen {
     }
 
     @Override
+    protected void rebuildWidgets() {
+        OptionsListWidget oldList = this.optionsList;
+        super.rebuildWidgets();
+        this.optionsList.update(oldList);
+    }
+
+    @Override
     protected void init() {
         int contentWidth = this.width - UIConstants.PAGE_PADDING * 2;
         int headerHeight = 12 + UIConstants.PAGE_PADDING * 2;
 
-        OptionsListWidget list = addRenderableWidget(
+        this.optionsList = addRenderableWidget(
                 new OptionsListWidget(contentWidth, this.height - headerHeight - UIConstants.PAGE_PADDING)
         );
-        list.setPosition(UIConstants.PAGE_PADDING, headerHeight);
+        this.optionsList.setPosition(UIConstants.PAGE_PADDING, headerHeight);
 
         for (int i = 0; i < entry.size(); i++) {
             final int index = i;
@@ -103,7 +111,7 @@ public class ListScreen extends Screen implements CloseableScreen {
                     })
                     .build());
 
-            list.add(new OptionItem(
+            this.optionsList.add(new OptionItem(
                     entry.getTitle(index),
                     entry.getDescription(index),
                     widgets

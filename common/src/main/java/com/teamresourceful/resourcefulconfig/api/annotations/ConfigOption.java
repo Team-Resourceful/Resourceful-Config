@@ -65,6 +65,16 @@ public class ConfigOption {
     public @interface Hidden {
     }
 
+    /**
+     * Excludes the annotated entry, object, list, or category from bulk/cascading resets
+     * (such as {@link com.teamresourceful.resourcefulconfig.api.types.ResourcefulConfig#reset()}).
+     * Explicit per-entry resets remain allowed.
+     */
+    @Target({ElementType.FIELD, ElementType.TYPE})
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface NoReset {
+    }
+
     @Target({ElementType.FIELD})
     @Retention(RetentionPolicy.RUNTIME)
     public @interface Select {

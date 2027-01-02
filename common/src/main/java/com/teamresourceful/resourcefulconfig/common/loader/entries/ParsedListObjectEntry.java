@@ -21,7 +21,13 @@ public record ParsedListObjectEntry(
 ) implements ResourcefulConfigObjectEntry {
 
     public ParsedListObjectEntry(Field field, Object instance) {
-        this(EntryType.OBJECT, field, EntryData.of(field, field.getType()), new ArrayList<>(), instance);
+        this(
+                EntryType.OBJECT,
+                field,
+                ParsedObjectEntry.entryDataOf(field, instance != null ? instance.getClass() : field.getType()),
+                new ArrayList<>(),
+                instance
+        );
     }
 
     @Override

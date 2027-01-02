@@ -1,6 +1,7 @@
 package com.teamresourceful.resourcefulconfig.common.loader.entries;
 
 import com.teamresourceful.resourcefulconfig.api.annotations.ConfigEntry;
+import com.teamresourceful.resourcefulconfig.api.annotations.ConfigOption;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigEntry;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigListEntry;
 import com.teamresourceful.resourcefulconfig.api.types.info.ListEntryInfoProvider;
@@ -40,6 +41,12 @@ public record ParsedListEntry(
     @Override
     public Class<?> objectType() {
         return objectType;
+    }
+
+    @Override
+    public boolean canBulkReset() {
+        return ResourcefulConfigListEntry.super.canBulkReset()
+                && !this.objectType.isAnnotationPresent(ConfigOption.NoReset.class);
     }
 
     @Override

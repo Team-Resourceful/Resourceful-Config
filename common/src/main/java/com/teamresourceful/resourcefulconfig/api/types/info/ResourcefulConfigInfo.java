@@ -23,4 +23,8 @@ public interface ResourcefulConfigInfo {
     }
 
     boolean isHidden();
+
+    default boolean canBulkReset() {
+        return true;
+    }
 }

@@ -1,7 +1,6 @@
 package com.teamresourceful.resourcefulconfig.common.loader.entries;
 
 import com.teamresourceful.resourcefulconfig.api.types.ResourcefulConfigElement;
-import com.teamresourceful.resourcefulconfig.api.types.elements.ResourcefulConfigEntryElement;
 import com.teamresourceful.resourcefulconfig.api.types.entries.ResourcefulConfigObjectEntry;
 import com.teamresourceful.resourcefulconfig.api.types.info.Translatable;
 import com.teamresourceful.resourcefulconfig.api.types.options.EntryData;
@@ -22,16 +21,13 @@ public record ParsedListObjectEntry(
 ) implements ResourcefulConfigObjectEntry {
 
     public ParsedListObjectEntry(Field field, Object instance) {
-        this(EntryType.OBJECT, field, EntryData.of(field, field.getType()), new ArrayList<>(), instance);
-    }
-
-    @Override
-    public void reset() {
-        for (ResourcefulConfigElement element : this.elements) {
-            if (element instanceof ResourcefulConfigEntryElement entry) {
-                entry.entry().reset();
-            }
-        }
+        this(
+                EntryType.OBJECT,
+                field,
+                ParsedObjectEntry.entryDataOf(field, instance != null ? instance.getClass() : field.getType()),
+                new ArrayList<>(),
+                instance
+        );
     }
 
     @Override

@@ -36,6 +36,9 @@ public class Option<T extends Annotation, D> {
     public static final Option<ConfigOption.Hidden, ConfigOption.Hidden> HIDDEN = Option.create(
             ConfigOption.Hidden.class
     );
+    public static final Option<ConfigOption.NoReset, ConfigOption.NoReset> NO_RESET = Option.create(
+            ConfigOption.NoReset.class
+    );
     public static final Option<ConfigOption.Draggable, Enum<?>[]> DRAGGABLE = Option.create(
             ConfigOption.Draggable.class,
             type -> type.isArray() && type.getComponentType().isEnum(),
